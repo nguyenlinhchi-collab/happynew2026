@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Năm Mới 2026</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom, #cc0000, #ff6600, #ffd700); /* Đỏ - Cam - Vàng Tết */
+            color: white;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            text-shadow: 0 0 20px white, 0 0 40px gold;
+            animation: glow 2s infinite alternate;
+            margin-bottom: 30px;
+        }
+
+        p {
+            font-size: 2rem;
+            margin: 15px 0;
+            text-shadow: 0 0 10px black;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px white; }
+            to { text-shadow: 0 0 50px white, 0 0 100px gold; }
+        }
+
+        /* 2 hình chibi local */
+        .chibi-left {
+            position: absolute;
+            bottom: 50px;
+            left: 10%;
+            width: 250px;
+            animation: float 6s ease-in-out infinite;
+            z-index: 5;
+            user-drag: none; /* Ngăn kéo hình */
+        }
+
+        .chibi-right {
+            position: absolute;
+            bottom: 50px;
+            right: 10%;
+            width: 250px;
+            animation: float 6s ease-in-out infinite reverse;
+            z-index: 5;
+            user-drag: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Pháo hoa */
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            animation: explode 1.5s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(20); opacity: 0; }
+        }
+
+        /* Hoa mai rơi */
+        .snow {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #fffacd;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(100vh); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>2026 bình an 🩵</h1>
+        <p>Chúng ta luôn</p>
+        <p>đồng hành cùng nhau nhé ạ</p>
+    </div>
+
+    <!-- THAY TÊN FILE HÌNH CỦA BẠN VÀO ĐÂY -->
+    <img src="chibi-left.png" alt="chibi-left" class="chibi-left">     <!-- Đổi thành tên file thực của bạn -->
+    <img src="chibi-right.png" alt="chibi-right" class="chibi-right">     <!-- Đổi thành tên file thực của bạn -->
+
+    <script>
+        // Pháo hoa
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+            firework.style.left = Math.random() * 100 + 'vw';
+            firework.style.top = Math.random() * 50 + 'vh';
+            firework.style.background = ['white', 'gold', 'red', 'yellow', 'pink'][Math.floor(Math.random() * 5)];
+            document.body.appendChild(firework);
+            setTimeout(() => firework.remove(), 1500);
+        }
+        setInterval(createFirework, 700);
+
+        // Hoa mai rơi
+        function createSnow() {
+            const snow = document.createElement('div');
+            snow.classList.add('snow');
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = Math.random() * 6 + 6 + 's';
+            snow.style.opacity = Math.random() * 0.6 + 0.4;
+            snow.style.width = snow.style.height = Math.random() * 10 + 8 + 'px';
+            document.body.appendChild(snow);
+            setTimeout(() => snow.remove(), 12000);
+        }
+        setInterval(createSnow, 300);
+    </script>
+</body>
+</html>
